@@ -37,6 +37,12 @@
             <img src="assets/ic-gnb-back.svg" alt="" aria-hidden="true" />
           </button>
         </div>
+
+        <!-- [스크롤 인터랙션 1-A] 히어로 타이틀 통과 시 상단 헤더에 슬라이드업 노출되는 축약 상품명 -->
+        <p class="top-nav__compact-title" id="headerCompactTitle" aria-hidden="true">
+          멀티에셋삼바연금브라질업종대표1증권자[주식](C-Pe)
+        </p>
+
         <div class="top-nav__right">
           <button type="button" class="icon-btn icon-btn--24" aria-label="상품 공유하기">
             <img src="assets/ic-gnb-share.svg" alt="" aria-hidden="true" />
@@ -52,22 +58,31 @@
           </button>
         </div>
       </nav>
+
+      <!-- [스크롤 인터랙션 1-B] 전체 문서 스크롤 진행률을 표시하는 2px 상단 프로그레스 바 -->
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+        <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+      </div>
     </header>
 
     <!-- ==================== MAIN ==================== -->
     <main class="fund-main" id="mainContent">
       <!-- 1. 상단 상품 요약 히어로 영역 -->
-      <section class="hero-section" aria-labelledby="fundTitle">
-        <div class="hero-header">
+      <!-- [스크롤 인터랙션 2-A] 스크롤 다운 시 타이틀 축소·페이드아웃 & 요약 카드 시차 부상(Depth Parallax) -->
+      <!-- [스크롤 인터랙션 2-D] 메인 상품명 포커스 리빌 & 브랜드 블루 광택(Shimmer) 스위프 -->
+      <section class="hero-section" id="heroSection" aria-labelledby="fundTitle">
+        <div class="hero-header" id="heroHeader">
           <div class="hero-header__top">
             <ul class="badge-group badge-group--center" aria-label="상품 속성 태그">
-              <li><span class="badge badge--orange">2 높은위험</span></li>
-              <li><span class="badge badge--line">국내주식</span></li>
-              <li><span class="badge badge--line">연금저축</span></li>
-              <li><span class="badge badge--line">분리과세</span></li>
+              <li style="--badge-idx: 0"><span class="badge badge--orange">2 높은위험</span></li>
+              <li style="--badge-idx: 1"><span class="badge badge--line">국내주식</span></li>
+              <li style="--badge-idx: 2"><span class="badge badge--line">연금저축</span></li>
+              <li style="--badge-idx: 3"><span class="badge badge--line">분리과세</span></li>
             </ul>
             <h1 class="hero-title" id="fundTitle">
-              멀티에셋삼바연금브라질업종대표1증권자[주식](C-Pe)
+              <span class="hero-title__text" id="fundTitleText">
+                멀티에셋삼바연금브라질업종대표1증권자[주식](C-Pe)
+              </span>
             </h1>
           </div>
           <ul class="hero-tags" aria-label="상품 해시태그">
@@ -76,7 +91,7 @@
           </ul>
         </div>
 
-        <div class="hero-cards">
+        <div class="hero-cards" id="heroCards">
           <!-- 요약 정보 카드 -->
           <div class="info-card">
             <dl class="info-card__list">
@@ -97,6 +112,7 @@
                 </dd>
               </div>
 
+              <!-- [스크롤 인터랙션 2-C] 총 규모·클래스 규모 숫자 슬롯 오도미터(Odometer) 롤링 -->
               <div class="info-card__row">
                 <dt class="info-card__term">
                   <span class="icon-box-24" aria-hidden="true">
@@ -104,7 +120,13 @@
                   </span>
                   <span>총 규모</span>
                 </dt>
-                <dd class="info-card__desc">10억원</dd>
+                <dd
+                  class="info-card__desc"
+                  data-odometer="10"
+                  data-odometer-suffix="억원"
+                >
+                  10억원
+                </dd>
               </div>
 
               <div class="info-card__row">
@@ -120,29 +142,57 @@
                   </span>
                   <span>클래스 규모</span>
                 </dt>
-                <dd class="info-card__desc">1,095억원</dd>
+                <dd
+                  class="info-card__desc"
+                  data-odometer="1,095"
+                  data-odometer-suffix="억원"
+                >
+                  1,095억원
+                </dd>
               </div>
             </dl>
 
             <!-- 기간별 수익률 요약 -->
+            <!-- [스크롤 인터랙션 2-B] 뷰포트 노출 시 수익률 수치 롤링 카운트업 (data-count-to) -->
             <dl class="period-summary" aria-label="기간별 수익률 요약">
               <div class="period-summary__item">
                 <dt class="period-summary__label">1개월</dt>
-                <dd class="period-summary__value text-down">-4.75%</dd>
+                <dd
+                  class="period-summary__value text-down"
+                  data-count-to="-4.75"
+                  data-count-prefix=""
+                  data-count-suffix="%"
+                >
+                  -4.75%
+                </dd>
               </div>
               <div class="period-summary__divider" aria-hidden="true">
                 <img src="assets/divider-vertical-24.svg" alt="" />
               </div>
               <div class="period-summary__item">
                 <dt class="period-summary__label">3개월</dt>
-                <dd class="period-summary__value text-up">+5.49%</dd>
+                <dd
+                  class="period-summary__value text-up"
+                  data-count-to="5.49"
+                  data-count-prefix="+"
+                  data-count-suffix="%"
+                >
+                  +5.49%
+                </dd>
               </div>
               <div class="period-summary__divider" aria-hidden="true">
                 <img src="assets/divider-vertical-24.svg" alt="" />
               </div>
               <div class="period-summary__item">
                 <dt class="period-summary__label">6개월</dt>
-                <dd class="period-summary__value text-up">+17.68%</dd>
+                <dd
+                  class="period-summary__value text-up"
+                  data-count-to="17.68"
+                  data-count-prefix="+"
+                  data-count-suffix="%"
+                >
+                  +17.68%
+                </dd>
               </div>
               <div class="period-summary__divider" aria-hidden="true">
                 <img src="assets/divider-vertical-24.svg" alt="" />
@@ -173,17 +223,18 @@
       </section>
 
       <!-- 2. 상품 핵심 소구점 (3D 일러스트 영역) -->
+      <!-- [스크롤 인터랙션 3] 3D 아이콘 탄성 팝업 & 스크롤 시차 플로팅 + 강조 문구 앞글자부터 순차 컬러 전환 -->
       <section class="section-inner" aria-label="상품 주요 포인트">
         <ul class="point-list">
-          <li class="point-item">
-            <div class="point-item__illust" aria-hidden="true">
+          <li class="point-item" data-scroll-reveal="point">
+            <div class="point-item__illust" data-parallax-illust aria-hidden="true">
               <div class="point-item__illust-inner">
                 <img src="assets/illust-3d-recommend.png" alt="" class="point-item__img" />
               </div>
             </div>
             <div class="point-item__content">
               <h2 class="point-item__title">
-                이런 이유로 <span class="text-brand">추천해요</span>
+                이런 이유로 <span class="text-brand point-item__highlight">추천해요</span>
               </h2>
               <p class="point-item__desc">
                 국내 성장주 및 가치주 기반의 성장가능한 우량기업<br />
@@ -194,15 +245,15 @@
             </div>
           </li>
 
-          <li class="point-item">
-            <div class="point-item__illust" aria-hidden="true">
+          <li class="point-item" data-scroll-reveal="point">
+            <div class="point-item__illust" data-parallax-illust aria-hidden="true">
               <div class="point-item__illust-inner">
                 <img src="assets/illust-3d-feature.png" alt="" class="point-item__img--feature" />
               </div>
             </div>
             <div class="point-item__content">
               <h2 class="point-item__title">
-                이런 <span class="text-brand">특징이 있어요</span>
+                이런 <span class="text-brand point-item__highlight">특징이 있어요</span>
               </h2>
               <p class="point-item__desc">
                 더제이자산운용이 정의하는 일등기업 중심의 투자를<br />
@@ -211,15 +262,15 @@
             </div>
           </li>
 
-          <li class="point-item">
-            <div class="point-item__illust" aria-hidden="true">
+          <li class="point-item" data-scroll-reveal="point">
+            <div class="point-item__illust" data-parallax-illust aria-hidden="true">
               <div class="point-item__illust-inner">
                 <img src="assets/illust-3d-manage.png" alt="" class="point-item__img--manage" />
               </div>
             </div>
             <div class="point-item__content">
               <h2 class="point-item__title">
-                이렇게 <span class="text-brand">운용해요</span>
+                이렇게 <span class="text-brand point-item__highlight">운용해요</span>
               </h2>
               <p class="point-item__desc">
                 경쟁력을 보유한 일등기업 및<br />
@@ -424,6 +475,7 @@
         <hr class="section-divider" aria-hidden="true" />
 
         <!-- 수익률 차트 -->
+        <!-- [스크롤 인터랙션 제외] 차트 영역은 별도 차트 기능 구현 예정으로 모션 미적용 -->
         <section class="yield-section" id="sectionYield" aria-labelledby="yieldHeading">
           <div class="section-inner section-header">
             <h2 class="section-title" id="yieldHeading">수익률</h2>
@@ -470,7 +522,13 @@
       </div>
 
       <!-- 4. 누적 수익 -->
-      <section class="section-inner section-block" id="sectionCumulative" aria-labelledby="cumulativeHeading">
+      <!-- [스크롤 인터랙션 4] 테이블 행 순차 스태거(Stagger) 슬라이드업 & 수익률 롤링 카운트업 -->
+      <section
+        class="section-inner section-block"
+        id="sectionCumulative"
+        data-scroll-reveal="stagger-group"
+        aria-labelledby="cumulativeHeading"
+      >
         <div class="section-header">
           <h3 class="section-title" id="cumulativeHeading">누적 수익</h3>
           <p class="section-meta">
@@ -486,37 +544,57 @@
               <col />
             </colgroup>
             <tbody>
-              <tr>
+              <tr class="stagger-row" style="--stagger-idx: 0">
                 <th scope="row" class="data-table__th">1개월</th>
                 <td class="data-table__td data-table__td--right data-table__td--bold">
                   0.00%
                 </td>
               </tr>
-              <tr>
+              <tr class="stagger-row" style="--stagger-idx: 1">
                 <th scope="row" class="data-table__th">3개월</th>
-                <td class="data-table__td data-table__td--right data-table__td--bold text-down">
+                <td
+                  class="data-table__td data-table__td--right data-table__td--bold text-down"
+                  data-count-to="-1.31"
+                  data-count-prefix=""
+                  data-count-suffix="%"
+                >
                   -1.31%
                 </td>
               </tr>
-              <tr>
+              <tr class="stagger-row" style="--stagger-idx: 2">
                 <th scope="row" class="data-table__th">6개월</th>
-                <td class="data-table__td data-table__td--right data-table__td--bold text-down">
+                <td
+                  class="data-table__td data-table__td--right data-table__td--bold text-down"
+                  data-count-to="-0.34"
+                  data-count-prefix=""
+                  data-count-suffix="%"
+                >
                   -0.34%
                 </td>
               </tr>
-              <tr>
+              <tr class="stagger-row" style="--stagger-idx: 3">
                 <th scope="row" class="data-table__th">1년</th>
-                <td class="data-table__td data-table__td--right data-table__td--bold text-up-alt">
+                <td
+                  class="data-table__td data-table__td--right data-table__td--bold text-up-alt"
+                  data-count-to="2.03"
+                  data-count-prefix=""
+                  data-count-suffix="%"
+                >
                   2.03%
                 </td>
               </tr>
-              <tr>
+              <tr class="stagger-row" style="--stagger-idx: 4">
                 <th scope="row" class="data-table__th">3년</th>
-                <td class="data-table__td data-table__td--right data-table__td--bold text-up-alt">
+                <td
+                  class="data-table__td data-table__td--right data-table__td--bold text-up-alt"
+                  data-count-to="2.03"
+                  data-count-prefix=""
+                  data-count-suffix="%"
+                >
                   2.03%
                 </td>
               </tr>
-              <tr>
+              <tr class="stagger-row" style="--stagger-idx: 5">
                 <th scope="row" class="data-table__th">
                   <span class="data-table__th-inner">
                     <span>설정일 이후</span>
@@ -529,7 +607,12 @@
                     </button>
                   </span>
                 </th>
-                <td class="data-table__td data-table__td--right data-table__td--bold text-purple">
+                <td
+                  class="data-table__td data-table__td--right data-table__td--bold text-purple"
+                  data-count-to="-19.63"
+                  data-count-prefix=""
+                  data-count-suffix="%"
+                >
                   -19.63%
                 </td>
               </tr>
@@ -652,6 +735,7 @@
       <hr class="section-divider" aria-hidden="true" />
 
       <!-- 6. 포트폴리오 -->
+      <!-- [스크롤 인터랙션 제외] 포트폴리오 도넛 차트 영역은 별도 차트 기능 구현 예정으로 모션 미적용 -->
       <section class="section-inner section-block" id="sectionPortfolio" aria-labelledby="portfolioHeading">
         <div class="section-header">
           <h2 class="section-title" id="portfolioHeading">포트폴리오</h2>
@@ -710,55 +794,71 @@
       </section>
 
       <!-- 7. 편입종목 Top 10 -->
-      <section class="section-inner section-block" id="sectionTopHoldings" aria-labelledby="topHoldingsHeading">
+      <!-- [스크롤 인터랙션 5] 종목 순차 스태거 등장 & 각 행 하단 보유 비중 게이지 바(scaleX) 차오름 -->
+      <section
+        class="section-inner section-block"
+        id="sectionTopHoldings"
+        data-scroll-reveal="holdings"
+        aria-labelledby="topHoldingsHeading"
+      >
         <div class="section-header">
           <h3 class="section-title" id="topHoldingsHeading">편입종목 Top 10</h3>
         </div>
 
         <ol class="holdings-list">
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 0; --holding-ratio: 0.2762">
             <span class="holdings-list__name">
               Petrole Brasileiro SA Petrobras<br />Participating Preferred
             </span>
             <span class="holdings-list__weight">27.62%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 1; --holding-ratio: 0.2022">
             <span class="holdings-list__name">삼성전자</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 2; --holding-ratio: 0.2022">
             <span class="holdings-list__name">SK하이닉스</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 3; --holding-ratio: 0.2022">
             <span class="holdings-list__name">POSCO홀딩스</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 4; --holding-ratio: 0.2022">
             <span class="holdings-list__name">POSCO홀딩스</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 5; --holding-ratio: 0.2022">
             <span class="holdings-list__name">POSCO홀딩스</span>
             <span class="holdings-list__weight holdings-list__weight--medium">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 6; --holding-ratio: 0.2022">
             <span class="holdings-list__name">POSCO홀딩스</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 7; --holding-ratio: 0.2022">
             <span class="holdings-list__name">POSCO홀딩스</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 8; --holding-ratio: 0.2022">
             <span class="holdings-list__name">POSCO홀딩스</span>
             <span class="holdings-list__weight">20.22%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
-          <li class="holdings-list__item">
+          <li class="holdings-list__item" style="--stagger-idx: 9; --holding-ratio: 0.2762">
             <span class="holdings-list__name">
               Petrole Brasileiro SA Petrobras<br />Participating Preferred
             </span>
             <span class="holdings-list__weight">27.62%</span>
+            <span class="holdings-list__gauge" aria-hidden="true"></span>
           </li>
         </ol>
 
@@ -937,13 +1037,14 @@
       <hr class="section-divider" aria-hidden="true" />
 
       <!-- 9. 상품설명서 및 약관 -->
+      <!-- [스크롤 인터랙션 6-A] 약관 아웃라인 카드 캐스케이드(Cascade) 스케일업 등장 -->
       <section class="section-inner section-block" id="sectionTerms" aria-labelledby="termsHeading">
         <div class="section-header">
           <h2 class="section-title" id="termsHeading">상품설명서 및 약관</h2>
         </div>
 
         <ul class="outline-card-list">
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">간이투자설명서</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -951,7 +1052,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">투자설명서</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -959,7 +1060,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">집합투자규약</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -967,7 +1068,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">자산 운용보고서</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -975,7 +1076,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">자산 보관관리보고서</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -983,7 +1084,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">수익증권저축약관</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -991,7 +1092,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">집합투자증권 요약설명서</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -999,7 +1100,7 @@
               </span>
             </button>
           </li>
-          <li>
+          <li class="cascade-card" data-scroll-reveal="card">
             <button type="button" class="outline-list-card">
               <span class="outline-list-card__label">월간운용보고서</span>
               <span class="icon-box-17" aria-hidden="true">
@@ -1013,6 +1114,7 @@
       <hr class="section-divider" aria-hidden="true" />
 
       <!-- 10. 비슷한 유형의 펀드 & 투자 가이드 배너 -->
+      <!-- [스크롤 인터랙션 6-B] 추천 펀드 카드 및 배너 캐스케이드 스케일업 등장 -->
       <section class="section-inner similar-section" id="sectionSimilar" aria-labelledby="similarHeading">
         <div class="section-block">
           <div class="section-header">
@@ -1022,7 +1124,7 @@
           </div>
 
           <ul class="fund-card-list">
-            <li class="fund-card">
+            <li class="fund-card cascade-card" data-scroll-reveal="card">
               <a href="#fundCard1" class="fund-card__link" id="fundCard1">
                 <div class="fund-card__top">
                   <div class="badge-group">
@@ -1049,7 +1151,7 @@
               </a>
             </li>
 
-            <li class="fund-card">
+            <li class="fund-card cascade-card" data-scroll-reveal="card">
               <a href="#fundCard2" class="fund-card__link" id="fundCard2">
                 <div class="fund-card__top">
                   <div class="badge-group">
@@ -1076,7 +1178,7 @@
               </a>
             </li>
 
-            <li class="fund-card">
+            <li class="fund-card cascade-card" data-scroll-reveal="card">
               <a href="#fundCard3" class="fund-card__link" id="fundCard3">
                 <div class="fund-card__top">
                   <div class="badge-group">
@@ -1105,7 +1207,12 @@
           </ul>
         </div>
 
-        <a href="#learnFund" class="outline-list-card" id="learnFund">
+        <a
+          href="#learnFund"
+          class="outline-list-card cascade-card"
+          id="learnFund"
+          data-scroll-reveal="card"
+        >
           <span class="outline-list-card__label">펀드투자, 쉽게 배워봐요!</span>
           <span class="icon-box-17" aria-hidden="true">
             <img src="assets/ic-chevron-right-card.svg" alt="" class="icon-flip-x" />
@@ -1114,7 +1221,13 @@
       </section>
 
       <!-- 11. 꼭! 알아두세요 & 상담 안내 -->
-      <section class="bottom-support" aria-label="유의사항 및 상담 안내">
+      <!-- [스크롤 인터랙션 7-A] 하단 도달 시 전화·챗봇 상담 아이콘 탄성 바운스 팝업 -->
+      <section
+        class="bottom-support"
+        id="bottomSupportSection"
+        data-scroll-reveal="consult"
+        aria-label="유의사항 및 상담 안내"
+      >
         <hr class="section-divider" aria-hidden="true" />
 
         <button type="button" class="notice-trigger" aria-expanded="false">
@@ -1125,7 +1238,7 @@
         </button>
 
         <ul class="consult-list">
-          <li class="consult-list__item">
+          <li class="consult-list__item" style="--stagger-idx: 0">
             <a href="tel:1588-0365" class="consult-link">
               <span class="consult-link__circle" aria-hidden="true">
                 <img src="assets/ic-consult-call.svg" alt="" />
@@ -1133,7 +1246,7 @@
               <span class="consult-link__label">전화상담</span>
             </a>
           </li>
-          <li class="consult-list__item">
+          <li class="consult-list__item" style="--stagger-idx: 1">
             <button type="button" class="consult-link">
               <span class="consult-link__circle" aria-hidden="true">
                 <img src="assets/ic-consult-chatbot.svg" alt="" />
@@ -1146,7 +1259,8 @@
     </main>
 
     <!-- ==================== FOOTER CTA ==================== -->
-    <footer class="app-footer" id="appFooter">
+    <!-- [스크롤 인터랙션 7-B] 본문 스크롤 중 상단 소프트 엘리베이션 쉐도우 플로팅 연출 -->
+    <footer class="app-footer app-footer--floating" id="appFooter">
       <div class="cta-area">
         <button type="button" class="cta-btn" id="purchaseBtn">구매하기</button>
       </div>
@@ -1156,5 +1270,8 @@
       </div>
     </footer>
   </div>
+
+  <!-- [스크롤 인터랙션 스크립트] 뷰포트 리빌, 수치 롤링 카운트업, 미지원 브라우저 스크롤 폴백 -->
+  <script src="script.js" defer></script>
 </body>
 </html>

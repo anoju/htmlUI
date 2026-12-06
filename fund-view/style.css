@@ -69,6 +69,8 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* [스크롤 인터랙션 접근성] Sticky 헤더(103px) 아래 포커스 요소 가림 방지 (WCAG 2.4.11) */
+  scroll-padding-top: 108px;
 }
 
 body {
@@ -1278,6 +1280,7 @@ table {
 }
 
 .holdings-list__item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1563,4 +1566,450 @@ table {
   height: 4px;
   border-radius: 100px;
   background-color: var(--text-primary);
+}
+
+/* ==========================================================================
+   [스크롤 비주얼 인터랙션 모음]
+   - 차트 영역(#sectionYield 차트, #sectionPortfolio 도넛 차트)은 별도 구현을 위해 제외
+   - 모든 공간 이동/스케일 애니메이션은 @media (prefers-reduced-motion: no-preference)로 감싸
+     모션 감소 설정 사용자의 접근성을 보호합니다.
+   ========================================================================== */
+
+/* [스크롤 인터랙션 1] 상단 글래스 헤더 전환 + 축약 상품명 노출 + 2px 스크롤 프로그레스 바 */
+.app-header {
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+
+.app-header--scrolled {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.05);
+}
+
+.top-nav {
+  gap: 8px;
+}
+
+.top-nav__compact-title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-header--compact .top-nav__compact-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-progress {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-brand) 0%, #4c7dff 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+/* [스크롤 인터랙션 2-B] 숫자 카운트업 고정폭 정렬 (카운트 중 텍스트 흔들림 방지) */
+[data-count-to],
+[data-odometer] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* [스크롤 인터랙션 2-C] 총 규모·클래스 규모 슬롯 오도미터(Odometer) 숫자 휠 롤링 */
+.odometer {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  line-height: 24px;
+}
+
+.odometer__window {
+  display: inline-block;
+  height: 24px;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.odometer__track {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.odometer__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  line-height: 24px;
+}
+
+.odometer__sep,
+.odometer__suffix {
+  display: inline-block;
+  height: 24px;
+  line-height: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .odometer__track {
+    transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--digit-idx, 0) * 90ms + 140ms);
+  }
+
+  .is-rolling .odometer__track {
+    /* 11칸(0..9 + 목표숫자) 중 마지막 10번째 인덱스로 수직 슬롯 회전 */
+    transform: translate3d(0, -240px, 0);
+  }
+}
+
+/* [스크롤 인터랙션 2-D] 메인 상품 표기 텍스트 포커스 리빌 & 브랜드 블루 광택(Shimmer) 스위프 */
+.hero-title__text {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-title-shimmer {
+    0% {
+      background-position: 120% 50%;
+    }
+    100% {
+      background-position: -30% 50%;
+    }
+  }
+
+  .js-scroll-ready .hero-header .badge-group li {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.94);
+    transition:
+      opacity 0.4s ease,
+      transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--badge-idx, 0) * 55ms);
+  }
+
+  .js-scroll-ready .hero-header.is-hero-entered .badge-group li {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .js-scroll-ready .hero-title__text {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(0, 14px, 0);
+    background-image: linear-gradient(
+      110deg,
+      var(--text-primary) 0%,
+      var(--text-primary) 38%,
+      #005df9 48%,
+      #5c9dff 53%,
+      var(--text-primary) 63%,
+      var(--text-primary) 100%
+    );
+    background-size: 260% 100%;
+    background-position: 120% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    transition:
+      opacity 0.6s ease 0.1s,
+      filter 0.65s ease 0.1s,
+      transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  }
+
+  .js-scroll-ready .hero-header.is-hero-entered .hero-title__text {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  .js-scroll-ready .hero-title__text.is-shimmering {
+    animation: hero-title-shimmer 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  }
+
+  .js-scroll-ready .hero-tags {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.5s ease 0.28s,
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+  }
+
+  .js-scroll-ready .hero-header.is-hero-entered .hero-tags {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* [스크롤 인터랙션 3-B] 3D 소구점 강조 문구(추천해요·특징이 있어요·운용해요) 앞글자부터 순차 컬러 전환 */
+.point-item__highlight {
+  display: inline;
+}
+
+.js-scroll-ready .point-item__char {
+  display: inline-block;
+  color: var(--text-secondary);
+  transition: color 0.32s ease;
+  transition-delay: calc(var(--char-idx, 0) * 90ms + 240ms);
+}
+
+.js-scroll-ready .point-item.is-revealed .point-item__char {
+  color: var(--text-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-scroll-ready .point-item__char {
+    transform: translate3d(0, 2px, 0);
+    transition:
+      color 0.32s ease,
+      transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--char-idx, 0) * 90ms + 240ms);
+  }
+
+  .js-scroll-ready .point-item.is-revealed .point-item__char {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* [스크롤 인터랙션 5] 편입종목 Top 10 보유 비중 게이지 바 (하단 보더 위 좌→우 채움) */
+.holdings-list__gauge {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--bg-brand) 0%, #699bff 100%);
+  transform-origin: left center;
+  /* 최대 비중(27.62%) 대비 상대 비율을 시각적 폭으로 환산 (최대 약 100%) */
+  transform: scaleX(0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-idx, 0) * 55ms + 140ms);
+}
+
+.is-revealed .holdings-list__item .holdings-list__gauge {
+  transform: scaleX(calc(var(--holding-ratio, 0) * 3.2));
+}
+
+/* [스크롤 인터랙션 7-B] 하단 고정 CTA 상단 소프트 엘리베이션 그림자 */
+.app-footer {
+  transition: box-shadow 0.3s ease;
+}
+
+.app-footer--floating {
+  box-shadow: 0 -8px 24px rgba(16, 24, 40, 0.07);
+}
+
+/* ==========================================================================
+   공간 이동/스케일 모션 (모션 감소 미설정 사용자에게만 활성화)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* [스크롤 인터랙션 1-B 네이티브] CSS Scroll-Driven Animation 지원 브라우저 프로그레스 바 */
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress__bar {
+      animation: progress-grow auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
+
+    /* [스크롤 인터랙션 2-A 네이티브] 히어로 타이틀 깊이감 축소·페이드 & 요약 카드 시차 부상 */
+    @keyframes hero-header-depth {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        opacity: 0.18;
+        transform: translate3d(0, 22px, 0) scale(0.92);
+      }
+    }
+
+    @keyframes hero-cards-lift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, -12px, 0);
+      }
+    }
+
+    .hero-header {
+      transform-origin: center top;
+      animation: hero-header-depth auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 240px;
+    }
+
+    .hero-cards {
+      animation: hero-cards-lift auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 280px;
+    }
+  }
+
+  /* [스크롤 인터랙션 3-A] 3D 소구점 뷰포트 진입 시 탄성 팝업 & 은은한 블루 글로우 */
+  .point-item__illust::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: var(--radius-full);
+    background: radial-gradient(
+      circle,
+      rgba(0, 93, 249, 0.12) 0%,
+      rgba(0, 93, 249, 0) 72%
+    );
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.6s ease,
+      transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .js-scroll-ready .point-item__illust-inner {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.78);
+    transition:
+      opacity 0.55s ease,
+      transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .js-scroll-ready .point-item__content {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.55s ease 0.12s,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  }
+
+  .js-scroll-ready .point-item.is-revealed .point-item__illust::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .js-scroll-ready .point-item.is-revealed .point-item__illust-inner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .js-scroll-ready .point-item.is-revealed .point-item__content {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* [스크롤 인터랙션 3-C 네이티브] 스크롤 이동에 따른 3D 오브젝트 시차 플로팅 */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes illust-parallax-float {
+      from {
+        translate: 0 16px;
+      }
+      to {
+        translate: 0 -16px;
+      }
+    }
+
+    .point-item {
+      view-timeline: --point-tl block;
+    }
+
+    .point-item__illust {
+      animation: illust-parallax-float auto linear both;
+      animation-timeline: --point-tl;
+      animation-range: entry 10% exit 90%;
+    }
+  }
+
+  /* [스크롤 인터랙션 4] 누적 수익 행 스태거 슬라이드업 */
+  .js-scroll-ready .stagger-row {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.45s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger-idx, 0) * 55ms);
+  }
+
+  .js-scroll-ready .is-revealed .stagger-row {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* [스크롤 인터랙션 5] 편입종목 Top 10 리스트 순차 스태거 등장 */
+  .js-scroll-ready .holdings-list__item {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.45s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger-idx, 0) * 45ms);
+  }
+
+  .js-scroll-ready .is-revealed .holdings-list__item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* [스크롤 인터랙션 6] 약관 리스트 & 비슷한 펀드 카드 캐스케이드 스케일업 */
+  .js-scroll-ready .cascade-card {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.97);
+    transition:
+      opacity 0.5s ease,
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-scroll-ready .cascade-card.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* [스크롤 인터랙션 7-A] 하단 전화·챗봇 상담 아이콘 탄성 바운스 팝업 */
+  .js-scroll-ready .consult-list__item {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.86);
+    transition:
+      opacity 0.45s ease,
+      transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--stagger-idx, 0) * 90ms);
+  }
+
+  .js-scroll-ready .is-revealed .consult-list__item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
